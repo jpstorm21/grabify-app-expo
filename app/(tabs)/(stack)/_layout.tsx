@@ -1,39 +1,32 @@
-import { Stack, useRouter, useSegments } from 'expo-router';
+import { Stack } from 'expo-router';
 import React from 'react';
-import { Image, TouchableOpacity } from 'react-native';
-import { IconButton } from 'react-native-paper';
+import { Image } from 'react-native';
 
+import { BackButton } from '@/components';
 import { globalColors } from '@/constants';
-
-function BackButton() {
-    const router = useRouter();
-    const segments = useSegments();
-
-    const handleBack = () => {
-        const currentRoute = segments[segments.length - 1];
-
-        if (currentRoute === 'account-info') {
-            router.push('/(tabs)/profile');
-        } else if (currentRoute === 'purchase-load' || currentRoute === 'stock-movement') {
-            router.push('/(tabs)/home');
-        } else {
-            router.back();
-        }
-    };
-
-    return (
-        <TouchableOpacity onPress={handleBack} style={{ marginLeft: -8 }}>
-            <IconButton icon="arrow-left" iconColor={globalColors.text} size={24} />
-        </TouchableOpacity>
-    );
-}
 
 export default function StackLayout() {
     return (
         <Stack
             screenOptions={{
                 headerShown: true,
-                headerLeft: () => <BackButton />,
+                headerLeft: () => (
+                    <BackButton
+                        resolveRoute={(currentSegment) => {
+                            if (currentSegment === 'account-info') {
+                                return '/(tabs)/profile';
+                            }
+                            if (
+                                currentSegment === 'purchase-load' ||
+                                currentSegment === 'stock-movement' ||
+                                currentSegment === 'voucher-record'
+                            ) {
+                                return '/(tabs)/home';
+                            }
+                            return null;
+                        }}
+                    />
+                ),
                 headerTitle: () => (
                     <Image
                         source={require('../../../assets/brand-logo.png')}
@@ -49,6 +42,8 @@ export default function StackLayout() {
         >
             <Stack.Screen name="purchase-load" />
             <Stack.Screen name="stock-movement" />
+            <Stack.Screen name="money-record" options={{ headerShown: false }} />
+            <Stack.Screen name="voucher-record" />
             <Stack.Screen name="account-info" />
         </Stack>
     );

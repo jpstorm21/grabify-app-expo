@@ -4,11 +4,15 @@ import { persistReducer, persistStore } from 'redux-persist';
 
 import {
     authReducer,
+    billsRecordReducer,
+    cardsRecordReducer,
+    coinsRecordReducer,
     productReducer,
     purchaseReducer,
     stockMovementReducer,
     supplierReducer,
     uiReducer,
+    voucherRecordReducer,
     warehouseReducer,
 } from '..';
 
@@ -26,6 +30,10 @@ const rootReducer = combineReducers({
     purchase: purchaseReducer,
     stockMovement: stockMovementReducer,
     supplier: supplierReducer,
+    moneyRecordCoins: coinsRecordReducer,
+    moneyRecordBills: billsRecordReducer,
+    moneyRecordCards: cardsRecordReducer,
+    voucherRecord: voucherRecordReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
